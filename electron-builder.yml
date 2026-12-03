@@ -1,0 +1,42 @@
+# electron-builder packaging config.
+# macOS builds must be produced ON a Mac (code signing / notarization need Xcode tools).
+appId: com.marketingleadhunter.app
+productName: Marketing Lead Hunter
+copyright: Copyright © 2026 Max De
+
+directories:
+  buildResources: build
+  output: release/${version}
+
+files:
+  - out/**
+  - package.json
+
+# Playwright reads files from disk at runtime; keep it outside the asar archive.
+asarUnpack:
+  - node_modules/playwright/**
+  - node_modules/playwright-core/**
+
+mac:
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  hardenedRuntime: true
+  minimumSystemVersion: "11.0"
+  # entitlements / notarization are configured during the MacBook migration step.
+
+dmg:
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: ${productName}-Setup-${version}.${ext}

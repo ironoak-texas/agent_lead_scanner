@@ -8,20 +8,18 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 
-# Node / frontend
+# Dependencies
 node_modules/
-app/dist/
 
-# Rust / Tauri
-app/src-tauri/target/
-app/src-tauri/gen/schemas/
+# Build output
+out/
+release/
+dist/
 
-# Python (backend, Phase 2+)
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
+# Tests
+test-results/
+playwright-report/
+coverage/
 
 # Secrets & local config - never commit
 .env
@@ -29,6 +27,5 @@ venv/
 !.env.example
 *.local
 
-# Runtime data
+# Logs
 *.log
-backend/data/
